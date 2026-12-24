@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنيان Bonian — اكتب فكرتك وخد موقعك</title>
+<meta name="description" content="اكتب فكرة مشروعك وولّد موقعك كاملًا بمعاينة حية وقوالب فخمة، وعدّله ونزّله جاهزًا للنشر.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070b16;--panel:#0e1628;--panel2:#131f38;--line:#22345c;--txt:#f4f7ff;--mute:#a9b8d8;--gold:#f5c451;--gold2:#ffdf8a;--acc:#6d5cff;--ok:#2fd48c;--bad:#ff6b7a;--r:18px}
+body.light{--bg:#f4f6fc;--panel:#fff;--panel2:#eef2fb;--line:#d7e0f2;--txt:#101a30;--mute:#5a6b8f}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#2a1e63 0,transparent 55%),radial-gradient(800px 400px at 0 0,#5c4310 0,transparent 50%),var(--bg);color:var(--txt);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:14px;padding:13px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.logo .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#1a1200;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px #f5c45155}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-weight:700}
+nav.main a:hover{color:var(--gold)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;cursor:pointer;font-weight:900;border-radius:14px;padding:12px 20px;background:linear-gradient(135deg,var(--gold),#d99a1f);color:#1d1400;font-size:15px;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px #f5c45144}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:linear-gradient(135deg,var(--acc),#9a4dff);color:#fff}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.btn.red{background:#3a1620;color:var(--bad);border:1px solid #6e2434}
+.hero{padding:64px 0 34px;text-align:center}
+.badge{display:inline-block;padding:7px 16px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-weight:800;font-size:13px;background:#f5c45114}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.25;margin:18px 0 12px;font-weight:900}
+.hero h1 .g{background:linear-gradient(90deg,var(--gold),#ff9d5c,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:18px;line-height:1.9;max-width:760px;margin:auto}
+.hero .cta{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 26px;min-width:150px}
+.stat b{font-size:26px;color:var(--gold);display:block}
+.stat span{color:var(--mute);font-size:13px;font-weight:700}
+section.block{padding:42px 0}
+h2.sec{font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:8px}
+p.sub{color:var(--mute);line-height:1.9;margin-bottom:22px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p{color:var(--mute);line-height:1.85;font-size:14.5px}
+.card .ic{font-size:30px;margin-bottom:12px}
+.price{font-size:32px;font-weight:900;color:var(--gold);margin:10px 0}
+.card ul{list-style:none;color:var(--mute);line-height:2.1;font-size:14.5px}
+.card ul li:before{content:"✓ ";color:var(--ok);font-weight:900}
+.card.hot{border-color:var(--gold);box-shadow:0 16px 44px #f5c45122;position:relative}
+.tag{position:absolute;top:-13px;right:18px;background:var(--gold);color:#1d1400;font-weight:900;font-size:12px;padding:4px 12px;border-radius:99px}
+/* builder */
+.builder{display:grid;grid-template-columns:430px 1fr;gap:18px;align-items:start}
+@media(max-width:980px){.builder{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.stepb{flex:1;min-width:64px;text-align:center;padding:9px 4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--mute);font-weight:800;font-size:12.5px;cursor:pointer}
+.stepb.on{background:linear-gradient(135deg,var(--gold),#d99a1f);color:#1d1400;border-color:transparent}
+.stepb.done{color:var(--ok)}
+label.f{display:block;font-weight:800;margin:14px 0 7px;font-size:14px}
+.inp,textarea.inp,select.inp{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:12px 14px;font-size:15px;font-family:inherit}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.8}
+.inp:focus{outline:2px solid var(--gold);border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 15px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;font-weight:800;font-size:13.5px;color:var(--mute)}
+.chip.on{background:var(--gold);color:#1d1400;border-color:transparent}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:42px;height:42px;border-radius:13px;cursor:pointer;border:3px solid transparent}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+.itemrow{display:grid;grid-template-columns:1fr 92px 38px;gap:8px;margin-bottom:8px}
+.iconbtn{width:38px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--bad);cursor:pointer;font-size:16px}
+.navbtns{display:flex;gap:10px;margin-top:22px}
+.navbtns .btn{flex:1}
+.previewbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:sticky;top:84px}
+@media(max-width:980px){.previewbox{position:static}}
+.pvbar{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pvbar .dot{width:11px;height:11px;border-radius:50%}
+.pvurl{flex:1;min-width:140px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--mute);font-size:13px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--mute);padding:8px 15px;font-weight:900;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--gold);color:#1d1400}
+.pvstage{background:#0a0f1e;padding:16px;display:flex;justify-content:center}
+body.light .pvstage{background:#dfe6f5}
+iframe#pv{border:0;background:#fff;border-radius:14px;width:100%;height:640px;transition:width .25s;box-shadow:0 18px 50px #0008}
+iframe#pv.phone{width:375px;max-width:100%;height:660px;border-radius:30px}
+.seclist{display:flex;flex-direction:column;gap:8px}
+.secitem{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-weight:800;font-size:14px}
+.secitem .sp{flex:1}
+.secitem button{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:9px;width:32px;height:32px;cursor:pointer;font-size:14px}
+.secitem.off{opacity:.45}
+.tpl{cursor:pointer;overflow:hidden;padding:0;text-align:right;font-family:inherit;color:var(--txt);width:100%}
+.tpl .thumb{height:130px;display:grid;place-items:center;font-size:44px;color:#fff;font-weight:900}
+.tpl .body{padding:16px}
+.tpl:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tpl{transition:.15s}
+.proj{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.proj .meta{flex:1;min-width:170px}
+.proj .meta b{display:block}
+.proj .meta span{color:var(--mute);font-size:13px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(90px);background:var(--panel2);border:1px solid var(--gold);color:var(--txt);padding:13px 22px;border-radius:15px;font-weight:900;z-index:99;transition:.25s;box-shadow:0 16px 44px #000a;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(50%)}
+footer.main{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mute);text-align:center;line-height:2}
+footer.main b{color:var(--gold)}
+.hidden{display:none!important}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.searchbar .inp{flex:1;min-width:200px}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+details.faq summary{font-weight:900;cursor:pointer}
+details.faq p{color:var(--mute);line-height:1.9;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="logo" href="#top"><span class="mark">✦</span> بنيان Bonian</a>
+<nav class="main">
+<a href="#builder">اصنع موقعك</a><a href="#templates">القوالب</a><a href="#features">المميزات</a><a href="#pricing">الباقات</a><a href="#projects">مشاريعي</a>
+</nav>
+<span class="sp"></span>
+<button class="btn ghost sm" id="themeBtn">🌙 ليلي</button>
+<a class="btn sm" href="#builder">ابدأ دلوقتي</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<span class="badge">اكتب فكرتك… وخد موقعك جاهز</span>
+<h1>فكرتك تستاهل <span class="g">موقعًا فخمًا</span><br>يبنيه لك في دقائق</h1>
+<p>اكتب فكرة مشروعك وشوية معلومات عنه، وبنيان يولّد لك موقعًا كاملًا بمعاينة حية وقوالب أسطورية لكل مجال. عدّل النصوص والأقسام والألوان بنفسك، واحفظ مشروعك، ونزّل موقعك ملفًا واحدًا جاهزًا للنشر.</p>
+<div class="cta">
+<a class="btn" href="#builder" style="padding:15px 30px;font-size:17px">✦ اصنع موقعي دلوقتي</a>
+<a class="btn ghost" href="#templates" style="padding:15px 30px;font-size:17px">شوف القوالب</a>
+</div>
+<div class="stats">
+<div class="stat"><b>8</b><span>مجالات جاهزة</span></div>
+<div class="stat"><b>12+</b><span>قالب واستايل</span></div>
+<div class="stat"><b>100%</b><span>معاينة حية فورية</span></div>
+<div class="stat"><b>1</b><span>ملف جاهز للنشر</span></div>
+</div>
+</div>
+
+<section class="block" id="builder"><div class="wrap">
+<h2 class="sec">🛠️ اصنع موقعك خطوة بخطوة</h2>
+<p class="sub">املأ المعلومات وشوف موقعك بيتولد قدامك لحظة بلحظة. كل تعديل يظهر فورًا في المعاينة.</p>
+<div class="builder">
+<div class="panel">
+<div class="steps" id="steps"></div>
+<div id="stepBody"></div>
+<div class="navbtns">
+<button class="btn ghost" id="prevBtn">السابق</button>
+<button class="btn" id="nextBtn">التالي</button>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<div class="row">
+<button class="btn acc sm" id="saveBtn">💾 حفظ المشروع</button>
+<button class="btn ghost sm" id="exportBtn">⬇ تنزيل الموقع HTML</button>
+<button class="btn ghost sm" id="copyBtn">نسخ الكود</button>
+<button class="btn ghost sm" id="newBtn">مشروع جديد</button>
+</div>
+<p style="color:var(--mute);font-size:13px;line-height:1.9;margin-top:12px">الملف المنزّل موقع كامل في ملف واحد، يشتغل على أي استضافة أو GitHub Pages. ولو عايز نشر وتخصيص احترافي باسمك، اطلبه من المطور.</p>
+</div>
+
+<div class="previewbox">
+<div class="pvbar">
+<span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+<span class="pvurl" id="pvUrl">mysite.example.com</span>
+<div class="seg">
+<button id="pvDesk" class="on">💻 كمبيوتر</button>
+<button id="pvPhone">📱 موبايل</button>
+</div>
+</div>
+<div class="pvstage"><iframe id="pv" title="معاينة الموقع"></iframe></div>
+</div>
+</div>
+</div></section>
+
+<section class="block" id="templates"><div class="wrap">
+<h2 class="sec">🎨 قوالب لكل مجال</h2>
+<p class="sub">اختار قالبًا يبدأ منه موقعك، وبعدها خصّص كل حاجة على مزاجك.</p>
+<div class="searchbar">
+<input class="inp" id="tplSearch" placeholder="ابحث عن قالب أو مجال…">
+<select class="inp" id="tplFilter" style="flex:0 0 190px">
+<option value="">كل المجالات</option>
+</select>
+</div>
+<div class="grid g4" id="tplGrid"></div>
+</div></section>
+
+<section class="block" id="features"><div class="wrap">
+<h2 class="sec">✨ مميزات بنيان Bonian</h2>
+<p class="sub">كل اللي تحتاجه عشان موقعك يطلع احترافي من أول مرة.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">💡</div><h3>من الفكرة للموقع</h3><p>اكتب فكرتك بكلامك، والموقع يولّد النصوص والأقسام المناسبة لمجالك تلقائيًا.</p></div>
+<div class="card"><div class="ic">👀</div><h3>معاينة حية فورية</h3><p>شوف موقعك على الكمبيوتر والموبايل وانت بتعدل، من غير انتظار ولا تحديث.</p></div>
+<div class="card"><div class="ic">🧩</div><h3>أقسام مرنة</h3><p>خدمات وأسعار وآراء عملاء وأسئلة شائعة وتواصل. رتّبها واخفِ واظهر اللي يعجبك.</p></div>
+<div class="card"><div class="ic">🎨</div><h3>ألوان وخطوط واستايلات</h3><p>قوالب فخمة وعصرية وجريئة، ولوحات ألوان وخطوط عربية تليق بهوية مشروعك.</p></div>
+<div class="card"><div class="ic">💾</div><h3>حفظ مشاريعك</h3><p>احفظ أكتر من مشروع وارجع عدّل عليه أي وقت، وكرّره لنسخة جديدة بضغطة.</p></div>
+<div class="card"><div class="ic">⬇</div><h3>تصدير جاهز للنشر</h3><p>نزّل موقعك ملف HTML واحد كامل، أو انسخ الكود وانشره على أي استضافة.</p></div>
+<div class="card"><div class="ic">📱</div><h3>متجاوب بالكامل</h3><p>موقعك المولّد يشتغل بسلاسة على الموبايل والكمبيوتر وكل الشاشات.</p></div>
+<div class="card"><div class="ic">💬</div><h3>واتساب وتواصل مباشر</h3><p>زرار واتساب عائم وروابط تواصل اجتماعي توصّل عملاءك بيك فورًا.</p></div>
+<div class="card"><div class="ic">🚀</div><h3>نشر وتخصيص احترافي</h3><p>عايز دومين باسمك وتخصيص أعمق؟ اطلب النشر من المطور ويجهزه لك كاملًا.</p></div>
+</div>
+</div></section>
+
+<section class="block" id="pricing"><div class="wrap">
+<h2 class="sec">💎 الباقات</h2>
+<p class="sub">اختار الباقة اللي تناسب حجم مشروعك، واطلب موقعك من المطور.</p>
+<div class="grid g3">
+<div class="card"><h3>باقة الانطلاق</h3><div class="price">499 ج</div><p>مرة واحدة</p>
+<ul><li>موقع كامل من قالب احترافي</li><li>تخصيص الاسم والألوان والمحتوى</li><li>زرار واتساب وروابط تواصل</li><li>نشر على رابط جاهز</li></ul>
+<button class="btn ghost orderBtn" data-plan="باقة الانطلاق" style="width:100%;margin-top:14px">اطلب الباقة</button></div>
+<div class="card hot"><span class="tag">الأكثر طلبًا</span><h3>باقة الاحتراف</h3><div class="price">999 ج</div><p>مرة واحدة</p>
+<ul><li>كل مميزات الانطلاق</li><li>أقسام إضافية وآراء عملاء وأسئلة شائعة</li><li>تحسين ظهور في جوجل</li><li>تعديلات لمدة شهر</li></ul>
+<button class="btn orderBtn" data-plan="باقة الاحتراف" style="width:100%;margin-top:14px">اطلب الباقة</button></div>
+<div class="card"><h3>باقة الأسطورة</h3><div class="price">1999 ج</div><p>مرة واحدة</p>
+<ul><li>كل مميزات الاحتراف</li><li>تصميم مخصص بالكامل لهويتك</li><li>دومين خاص باسم مشروعك</li><li>دعم وتعديلات لمدة 3 شهور</li></ul>
+<button class="btn ghost orderBtn" data-plan="باقة الأسطورة" style="width:100%;margin-top:14px">اطلب الباقة</button></div>
+</div>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
+<h2 class="sec">📁 مشاريعي المحفوظة</h2>
+<p class="sub">مشاريعك محفوظة على جهازك. افتح أي مشروع وكمل تعديله، أو كرّره، أو احذفه.</p>
+<div class="grid" id="projList"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<h2 class="sec">❓ أسئلة شائعة</h2>
+<p class="sub">كل اللي عايز تعرفه قبل ما تبدأ.</p>
+<details class="faq"><summary>إزاي الموقع بيتولد من فكرتي؟</summary><p>تكتب فكرتك واسم مشروعك ومجاله وخدماتك، وبنيان يبني لك موقعًا كاملًا بنصوص وأقسام مناسبة لمجالك، وتعدّل كل حاجة بنفسك قبل التنزيل.</p></details>
+<details class="faq"><summary>أقدر أعدل بعد التوليد؟</summary><p>أيوه، كل النصوص والأقسام والألوان والخطوط والاستايلات قابلة للتعديل، والمعاينة الحية توريك النتيجة فورًا.</p></details>
+<details class="faq"><summary>أنشر موقعي إزاي؟</summary><p>نزّل ملف HTML الجاهز وانشره على أي استضافة أو GitHub Pages، أو اطلب من المطور ينشره ويخصصه لك بدومين باسمك.</p></details>
+<details class="faq"><summary>مشاريعي بتتحفظ فين؟</summary><p>على جهازك في المتصفح، تقدر ترجع لها وتعدلها أي وقت من نفس الجهاز.</p></details>
+</div></section>
+</main>
+
+<footer class="main"><div class="wrap">
+<div class="logo" style="justify-content:center"><span class="mark">✦</span> بنيان Bonian</div>
+<p>اكتب فكرتك… وخد موقعك جاهزًا للنشر.</p>
+<p>المطور <b>محمد شعبان محارب</b></p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+
+const FIELDS={
+ store:{label:"متجر",icon:"🛍️",hero:"تسوق أجود المنتجات بأفضل الأسعار",cta:"اطلب دلوقتي",items:[["منتج مميز","499 ج"],["عرض خاص","299 ج"],["الأكثر مبيعًا","799 ج"]],faq:[["إزاي أطلب؟","اختار المنتج وكلمنا واتساب وهنأكد طلبك فورًا."],["في توصيل؟","أيوه، توصيل سريع لكل المحافظات والدفع عند الاستلام."]]},
+ restaurant:{label:"مطعم",icon:"🍽️",hero:"أشهى الأطباق بطعم ما يتنسيش",cta:"اطلب أكلك دلوقتي",items:[["طبق الشيف","250 ج"],["وجبة عائلية","599 ج"],["حلو اليوم","90 ج"]],faq:[["في توصيل؟","أيوه، توصيل سريع وساخن لحد بابك."],["أحجز إزاي؟","كلمنا واتساب واحجز ترابيزتك في دقيقة."]]},
+ teacher:{label:"مدرس",icon:"🎓",hero:"اشرح، افهم، وتفوق في مادتك",cta:"احجز مكانك",items:[["كورس الترم الكامل","600 ج"],["مراجعة ليلة الامتحان","200 ج"],["حصة تجريبية","100 ج"]],faq:[["الحصص فين؟","أونلاين مباشرة ومسجلة تقدر ترجع لها أي وقت."],["في امتحانات؟","أيوه، امتحانات دورية ومتابعة مستمرة لمستواك."]]},
+ company:{label:"شركة",icon:"🏢",hero:"حلول احترافية تنمي شغلك",cta:"اطلب استشارة",items:[["خدمة أساسية","ابتداءً من 1000 ج"],["باقة الأعمال","ابتداءً من 3000 ج"],["حل متكامل","حسب الطلب"]],faq:[["بنبدأ إزاي؟","كلمنا وهنحدد احتياجك ونبعت لك عرض سعر واضح."],["في دعم؟","أيوه، دعم مستمر بعد التسليم."]]},
+ portfolio:{label:"معرض أعمال",icon:"🎨",hero:"أعمال تتكلم عني قبل ما أتكلم",cta:"اشتغل معايا",items:[["مشروع مميز",""],["تصميم هوية",""],["حملة كاملة",""]],faq:[["بتشتغل مع مين؟","مع البراندات والأفراد اللي عايزين شغل يليق بيهم."],["أطلب شغل إزاي؟","كلمني واتساب وقولي فكرتك."]]},
+ clinic:{label:"عيادة",icon:"🩺",hero:"رعاية طبية تثق فيها",cta:"احجز موعدك",items:[["كشف واستشارة","300 ج"],["متابعة","150 ج"],["فحص شامل","500 ج"]],faq:[["أحجز إزاي؟","كلمنا واتساب واختار الموعد المناسب."],["المواعيد إمتى؟","يوميًا من 10 صباحًا حتى 10 مساءً."]]},
+ services:{label:"خدمات",icon:"🛠️",hero:"خدمة سريعة ومضمونة لحد بابك",cta:"اطلب الخدمة",items:[["خدمة سريعة","ابتداءً من 200 ج"],["صيانة شاملة","ابتداءً من 500 ج"],["زيارة طارئة","حسب الحالة"]],faq:[["بتوصلوا إمتى؟","في نفس اليوم داخل نطاق خدمتنا."],["في ضمان؟","أيوه، ضمان على كل شغلنا."]]},
+ other:{label:"أخرى",icon:"✦",hero:"مشروعك يستاهل يتشاف",cta:"تواصل معانا",items:[["خدمة أولى",""],["خدمة ثانية",""],["خدمة ثالثة",""]],faq:[["أتواصل إزاي؟","كلمنا واتساب وهنرد عليك بسرعة."]]}
+};
+const STYLES={
+ luxury:{label:"فخم ذهبي",bg:"#0b0f1c",panel:"#141c30",txt:"#f6f1e3",mute:"#b8b09a"},
+ modern:{label:"عصري",bg:"#f6f8ff",panel:"#ffffff",txt:"#101a30",mute:"#5a6b8f"},
+ bold:{label:"جريء",bg:"#12071f",panel:"#1e0f36",txt:"#fff5ff",mute:"#c9aee8"},
+ calm:{label:"هادئ",bg:"#f2f7f4",panel:"#ffffff",txt:"#14301f",mute:"#5d7a68"}
+};
+const COLORS=["#f5c451","#6d5cff","#ff5c8a","#2fd48c","#38b6ff","#ff8a3d","#e63946","#14b8a6"];
+const FONTS={"Segoe UI":"عصري","Tahoma":"واضح","Georgia":"كلاسيكي","'Comic Sans MS'":"مرح"};
+const SECTION_DEFS=[["hero","البطل"],["services","الخدمات / المنتجات"],["pricing","الأسعار"],["testimonials","آراء العملاء"],["faq","الأسئلة الشائعة"],["contact","التواصل"]];
+const TEMPLATES=[];
+Object.entries(FIELDS).forEach(([fk,f])=>{
+ TEMPLATES.push({id:fk+"-lux",name:f.label+" فخم",field:fk,style:"luxury",color:"#f5c451",icon:f.icon});
+ TEMPLATES.push({id:fk+"-mod",name:f.label+" عصري",field:fk,style:"modern",color:"#6d5cff",icon:f.icon});
+});
+TEMPLATES.push({id:"store-bold",name:"متجر جريء",field:"store",style:"bold",color:"#ff5c8a",icon:"🛍️"});
+TEMPLATES.push({id:"clinic-calm",name:"عيادة هادئة",field:"clinic",style:"calm",color:"#14b8a6",icon:"🩺"});
+
+function defaultProject(){return{
+ id:null,idea:"",name:"",field:"store",desc:"",whatsapp:"",facebook:"",instagram:"",
+ style:"luxury",color:"#f5c451",font:"Segoe UI",
+ items:FIELDS.store.items.map(([t,p])=>({title:t,price:p,desc:""})),
+ sections:SECTION_DEFS.map(([id])=>({id,on:true})),
+ heroTitle:"",heroSub:"",updated:null
+}}
+let P=defaultProject();
+let step=0;
+const STEP_NAMES=["الفكرة","المشروع","الخدمات","التواصل","الاستايل","الأقسام"];
+
+function field(){return FIELDS[P.field]||FIELDS.other}
+function siteName(){return P.name.trim()||"مشروعي"}
+function generateSite(){
+ const f=field(),st=STYLES[P.style]||STYLES.luxury,name=siteName();
+ const hero=P.heroTitle.trim()||f.hero;
+ const sub=P.heroSub.trim()||P.desc.trim()||P.idea.trim()||("أهلًا بيك في "+name+"، "+f.hero+" بجودة تليق بيك وخدمة على أعلى مستوى.");
+ const wa=P.whatsapp.replace(/[^0-9]/g,"");
+ const waLink=wa?("https://wa.me/"+wa):"#contact";
+ const items=P.items.filter(i=>i.title.trim());
+ const cards=items.map(i=>`<div class="card"><div class="ic">${f.icon}</div><h3>${esc(i.title)}</h3><p>${esc(i.desc||"جودة عالية واهتمام بكل تفصيلة عشان توصلك أحسن تجربة.")}</p>${i.price?`<div class="price">${esc(i.price)}</div>`:""}<a class="btn" href="${waLink}">اطلب دلوقتي</a></div>`).join("");
+ const prices=items.filter(i=>i.price).map(i=>`<div class="card price-card"><h3>${esc(i.title)}</h3><div class="price">${esc(i.price)}</div><p>${esc(i.desc||"كل اللي تحتاجه في مكان واحد.")}</p><a class="btn" href="${waLink}">اشترك / اطلب</a></div>`).join("");
+ const faq=f.faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+ const secs={
+  hero:`<section class="hero"><span class="badge">${f.icon} ${esc(f.label)}</span><h1>${esc(hero)}</h1><p>${esc(sub)}</p><div class="cta"><a class="btn big" href="${waLink}">${esc(f.cta)}</a><a class="btn ghost big" href="#services">شوف خدماتنا</a></div></section>`,
+  services:`<section class="block" id="services"><h2>خدماتنا ومنتجاتنا</h2><p class="sub">اختار اللي يناسبك، وكلمنا وهنجهزه لك على طول.</p><div class="grid">${cards||"<p>أضف خدماتك من بنيان.</p>"}</div></section>`,
+  pricing:`<section class="block" id="pricing"><h2>الأسعار والباقات</h2><p class="sub">أسعار واضحة من غير مفاجآت.</p><div class="grid">${prices||"<p>أضف أسعار خدماتك من بنيان.</p>"}</div></section>`,
+  testimonials:`<section class="block"><h2>آراء عملائنا</h2><p class="sub">كلام اللي جربونا هو أحسن إعلان.</p><div class="grid">
+   <div class="card"><div class="stars">★★★★★</div><p>تجربة ممتازة من أول مرة، جودة عالية وتعامل راقي. أنصح بيهم جدًا.</p><b>— عميل سعيد</b></div>
+   <div class="card"><div class="stars">★★★★★</div><p>سرعة في الرد واهتمام بكل تفصيلة. بقيت عميل دائم عندهم.</p><b>— عميلة وفية</b></div>
+   <div class="card"><div class="stars">★★★★★</div><p>أحسن قيمة مقابل سعر جربتها، وكل مرة بيبهروني أكتر.</p><b>— عميل مميز</b></div></div></section>`,
+  faq:`<section class="block"><h2>أسئلة شائعة</h2><p class="sub">إجابات سريعة على أكتر أسئلة بتتكرر.</p>${faq}</section>`,
+  contact:`<section class="block" id="contact"><div class="contact-box"><h2>تواصل معانا</h2><p>${esc(sub)}</p><div class="cta">
+   ${wa?`<a class="btn big" href="${waLink}">💬 كلمنا واتساب</a>`:""}
+   ${P.facebook?`<a class="btn ghost big" href="${esc(P.facebook)}">فيسبوك</a>`:""}
+   ${P.instagram?`<a class="btn ghost big" href="${esc(P.instagram)}">إنستجرام</a>`:""}
+   </div></div></section>`
+ };
+ const body=P.sections.filter(s=>s.on).map(s=>secs[s.id]||"").join("\n");
+ return `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)} — ${esc(f.hero)}</title><meta name="description" content="${esc(sub.slice(0,160))}">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:${P.font},Tahoma,sans-serif;background:${st.bg};color:${st.txt};line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;backdrop-filter:blur(12px);background:${st.bg}dd;border-bottom:1px solid ${P.color}44;padding:14px 20px;display:flex;align-items:center;gap:12px;z-index:9}
+.logo{font-weight:900;font-size:21px}.logo span{color:${P.color}}
+nav{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;color:${st.mute};font-weight:700;font-size:14px}
+main{max-width:1120px;margin:auto;padding:0 18px}
+.hero{text-align:center;padding:70px 0 46px}
+.badge{display:inline-block;border:1px solid ${P.color};color:${P.color};padding:6px 16px;border-radius:99px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.3;margin:18px 0 12px}
+.hero p{color:${st.mute};font-size:18px;max-width:720px;margin:auto;line-height:1.95}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;background:${P.color};color:#141414;font-weight:900;padding:11px 22px;border-radius:13px;border:0}
+.btn.big{padding:15px 30px;font-size:17px}
+.btn.ghost{background:transparent;color:${st.txt};border:1px solid ${P.color}}
+.block{padding:44px 0}
+.block h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}
+.sub{color:${st.mute};margin-bottom:22px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:${st.panel};border:1px solid ${P.color}33;border-radius:18px;padding:24px}
+.card .ic{font-size:34px;margin-bottom:10px}
+.card p{color:${st.mute};line-height:1.9;margin:8px 0 14px}
+.price{font-size:28px;font-weight:900;color:${P.color};margin:8px 0 14px}
+.stars{color:${P.color};font-size:19px;letter-spacing:3px}
+details.faq{background:${st.panel};border:1px solid ${P.color}33;border-radius:15px;padding:16px 20px;margin-bottom:10px}
+details.faq summary{font-weight:900;cursor:pointer}
+details.faq p{color:${st.mute};margin-top:8px;line-height:1.9}
+.contact-box{background:${st.panel};border:1px solid ${P.color};border-radius:22px;padding:38px 24px;text-align:center}
+.contact-box p{color:${st.mute};max-width:640px;margin:10px auto 0;line-height:1.95}
+footer{border-top:1px solid ${P.color}33;padding:30px 18px;text-align:center;color:${st.mute};line-height:2}
+footer b{color:${P.color}}
+.wa-float{position:fixed;bottom:20px;left:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 12px 30px #0007;z-index:20}
+</style></head><body>
+<header><div class="logo"><span>✦</span> ${esc(name)}</div>
+<nav><a href="#services">خدماتنا</a><a href="#pricing">الأسعار</a><a href="#contact">تواصل</a></nav></header>
+<main>
+${body}
+</main>
+<footer><div class="logo"><span>✦</span> ${esc(name)}</div>
+<p>${esc(f.hero)}</p><p>جميع الحقوق محفوظة ${new Date().getFullYear()} — ${esc(name)}</p></footer>
+${wa?`<a class="wa-float" href="${waLink}" aria-label="واتساب">💬</a>`:""}
+</body></html>`;
+}
+function refreshPreview(){
+ $("#pv").srcdoc=generateSite();
+ $("#pvUrl").textContent=(siteName().replace(/\s+/g,"-").toLowerCase()||"mysite")+".example.com";
+}
+
+function renderSteps(){
+ $("#steps").innerHTML=STEP_NAMES.map((n,i)=>`<button class="stepb ${i===step?"on":i<step?"done":""}" data-step="${i}">${i+1}. ${n}</button>`).join("");
+ $$("#steps .stepb").forEach(b=>b.onclick=()=>{step=+b.dataset.step;renderStep()});
+ $("#prevBtn").disabled=step===0;
+ $("#nextBtn").textContent=step===STEP_NAMES.length-1?"✦ موقعك جاهز — نزّله":"التالي";
+}
+function bind(id,key){const el=$(id);if(!el)return;el.value=P[key]||"";el.oninput=()=>{P[key]=el.value;refreshPreview()}}
+function renderStep(){
+ renderSteps();
+ const b=$("#stepBody"),f=field();
+ if(step===0){
+  b.innerHTML=`<label class="f">💡 اكتب فكرتك بكلامك</label>
+  <textarea class="inp" id="f_idea" placeholder="مثال: عندي محل حلويات شرقية في المنصورة، عايز موقع يعرض منتجاتي والأسعار والطلب واتساب…"></textarea>
+  <label class="f">اسم المشروع</label>
+  <input class="inp" id="f_name" placeholder="مثال: حلويات النور">
+  <label class="f">مجال المشروع</label>
+  <div class="chips">${Object.entries(FIELDS).map(([k,v])=>`<button class="chip ${P.field===k?"on":""}" data-field="${k}">${v.icon} ${v.label}</button>`).join("")}</div>`;
+  bind("#f_idea","idea");bind("#f_name","name");
+  $$("[data-field]").forEach(c=>c.onclick=()=>{P.field=c.dataset.field;
+   if(!P.items.some(i=>i.title.trim()&&!Object.values(FIELDS).some(x=>x.items.some(([t])=>t===i.title))))
+    P.items=field().items.map(([t,p])=>({title:t,price:p,desc:""}));
+   renderStep();refreshPreview()});
+ }
+ if(step===1){
+  b.innerHTML=`<label class="f">وصف المشروع</label>
+  <textarea class="inp" id="f_desc" placeholder="اكتب نبذة عن مشروعك ومميزاته…"></textarea>
+  <label class="f">عنوان البطل الرئيسي (اختياري)</label>
+  <input class="inp" id="f_heroTitle" placeholder="${esc(f.hero)}">
+  <label class="f">نص تعريفي تحت العنوان (اختياري)</label>
+  <textarea class="inp" id="f_heroSub" placeholder="سيبه فاضي وهنولده من فكرتك ووصفك"></textarea>`;
+  bind("#f_desc","desc");bind("#f_heroTitle","heroTitle");bind("#f_heroSub","heroSub");
+ }
+ if(step===2){
+  b.innerHTML=`<label class="f">${f.icon} الخدمات / المنتجات وأسعارها</label>
+  <div id="itemsBox"></div>
+  <button class="btn ghost sm" id="addItem">+ إضافة خدمة / منتج</button>`;
+  const draw=()=>{
+   $("#itemsBox").innerHTML=P.items.map((it,i)=>`
+   <div class="itemrow">
+    <input class="inp" data-it="${i}" data-k="title" value="${esc(it.title)}" placeholder="اسم الخدمة">
+    <input class="inp" data-it="${i}" data-k="price" value="${esc(it.price)}" placeholder="السعر">
+    <button class="iconbtn" data-del="${i}" title="حذف">✕</button>
+   </div>
+   <input class="inp" data-it="${i}" data-k="desc" value="${esc(it.desc)}" placeholder="وصف قصير (اختياري)" style="margin-bottom:14px">`).join("");
+   $$("[data-it]").forEach(el=>el.oninput=()=>{P.items[+el.dataset.it][el.dataset.k]=el.value;refreshPreview()});
+   $$("[data-del]").forEach(el=>el.onclick=()=>{P.items.splice(+el.dataset.del,1);draw();refreshPreview()});
+  };
+  draw();
+  $("#addItem").onclick=()=>{P.items.push({title:"",price:"",desc:""});draw()};
+ }
+ if(step===3){
+  b.innerHTML=`<label class="f">رقم واتساب (دولي بدون +)</label>
+  <input class="inp" id="f_whatsapp" dir="ltr" placeholder="201012345678">
+  <label class="f">رابط فيسبوك</label>
+  <input class="inp" id="f_facebook" dir="ltr" placeholder="https://facebook.com/...">
+  <label class="f">رابط إنستجرام</label>
+  <input class="inp" id="f_instagram" dir="ltr" placeholder="https://instagram.com/...">
+  <p style="color:var(--mute);font-size:13.5px;line-height:1.9;margin-top:14px">رقم الواتساب بيظهر كزرار عائم وزرار طلب في موقعك، عشان عملاءك يوصلوا لك فورًا.</p>`;
+  bind("#f_whatsapp","whatsapp");bind("#f_facebook","facebook");bind("#f_instagram","instagram");
+ }
+ if(step===4){
+  b.innerHTML=`<label class="f">الاستايل</label>
+  <div class="chips">${Object.entries(STYLES).map(([k,v])=>`<button class="chip ${P.style===k?"on":""}" data-style="${k}">${v.label}</button>`).join("")}</div>
+  <label class="f">لون الهوية</label>
+  <div class="swatches">${COLORS.map(c=>`<button class="sw ${P.color===c?"on":""}" data-color="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+  <label class="f">الخط</label>
+  <div class="chips">${Object.entries(FONTS).map(([k,v])=>`<button class="chip ${P.font===k?"on":""}" data-font="${esc(k)}">${v}</button>`).join("")}</div>`;
+  $$("[data-style]").forEach(c=>c.onclick=()=>{P.style=c.dataset.style;renderStep();refreshPreview()});
+  $$("[data-color]").forEach(c=>c.onclick=()=>{P.color=c.dataset.color;renderStep();refreshPreview()});
+  $$("[data-font]").forEach(c=>c.onclick=()=>{P.font=c.dataset.font;renderStep();refreshPreview()});
+ }
+ if(step===5){
+  b.innerHTML=`<label class="f">🧩 أقسام موقعك — رتّب واظهر واخفِ</label>
+  <div class="seclist">${P.sections.map((s,i)=>{
+   const label=(SECTION_DEFS.find(([id])=>id===s.id)||[])[1]||s.id;
+   return `<div class="secitem ${s.on?"":"off"}"><span>${label}</span><span class="sp"></span>
+   <button data-up="${i}" title="لأعلى">↑</button><button data-down="${i}" title="لأسفل">↓</button>
+   <button data-toggle="${i}" title="إظهار/إخفاء">${s.on?"👁":"🚫"}</button></div>`}).join("")}</div>
+  <p style="color:var(--mute);font-size:13.5px;line-height:1.9;margin-top:14px">موقعك جاهز في المعاينة. احفظ المشروع أو نزّل الموقع ملف HTML جاهز للنشر من الأزرار تحت.</p>`;
+  $$("[data-up]").forEach(el=>el.onclick=()=>{const i=+el.dataset.up;if(i>0){[P.sections[i-1],P.sections[i]]=[P.sections[i],P.sections[i-1]];renderStep();refreshPreview()}});
+  $$("[data-down]").forEach(el=>el.onclick=()=>{const i=+el.dataset.down;if(i<P.sections.length-1){[P.sections[i+1],P.sections[i]]=[P.sections[i],P.sections[i+1]];renderStep();refreshPreview()}});
+  $$("[data-toggle]").forEach(el=>el.onclick=()=>{const s=P.sections[+el.dataset.toggle];s.on=!s.on;renderStep();refreshPreview()});
+ }
+}
+$("#prevBtn").onclick=()=>{if(step>0){step--;renderStep()}};
+$("#nextBtn").onclick=()=>{
+ if(step<STEP_NAMES.length-1){step++;renderStep()}
+ else{$("#exportBtn").click()}
+};
+$("#pvDesk").onclick=()=>{$("#pv").classList.remove("phone");$("#pvDesk").classList.add("on");$("#pvPhone").classList.remove("on")};
+$("#pvPhone").onclick=()=>{$("#pv").classList.add("phone");$("#pvPhone").classList.add("on");$("#pvDesk").classList.remove("on")};
+
+/* templates */
+const tplFilter=$("#tplFilter");
+Object.entries(FIELDS).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.icon+" "+v.label;tplFilter.appendChild(o)});
+function renderTemplates(){
+ const q=$("#tplSearch").value.trim(),fl=tplFilter.value;
+ const list=TEMPLATES.filter(t=>(!fl||t.field===fl)&&(!q||t.name.includes(q)||FIELDS[t.field].label.includes(q)));
+ $("#tplGrid").innerHTML=list.length?list.map(t=>{
+  const st=STYLES[t.style];
+  return `<button class="card tpl" data-tpl="${t.id}">
+   <div class="thumb" style="background:linear-gradient(135deg,${st.bg},${t.color})">${t.icon}</div>
+   <div class="body"><h3>${esc(t.name)}</h3><p>استايل ${esc(st.label)} — اضغط للبدء منه وتخصيصه على مزاجك.</p></div></button>`}).join("")
+  :`<div class="card"><h3>مفيش قوالب مطابقة</h3><p>جرّب كلمة بحث تانية أو اختار كل المجالات.</p></div>`;
+ $$("[data-tpl]").forEach(el=>el.onclick=()=>{
+  const t=TEMPLATES.find(x=>x.id===el.dataset.tpl);if(!t)return;
+  P.field=t.field;P.style=t.style;P.color=t.color;
+  P.items=field().items.map(([ti,p])=>({title:ti,price:p,desc:""}));
+  step=0;renderStep();refreshPreview();
+  document.querySelector("#builder").scrollIntoView({behavior:"smooth"});
+  toast("اتطبق قالب "+t.name+" — كمّل معلوماتك");
+ });
+}
+$("#tplSearch").oninput=renderTemplates;
+tplFilter.onchange=renderTemplates;
+
+/* projects */
+const LS="website-builder-projects";
+const loadProjects=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+const storeProjects=a=>localStorage.setItem(LS,JSON.stringify(a));
+function renderProjects(){
+ const a=loadProjects();
+ $("#projList").innerHTML=a.length?a.map(p=>`
+  <div class="card proj"><div class="meta"><b>${esc(p.name||"مشروع بدون اسم")}</b>
+  <span>${esc((FIELDS[p.field]||{}).label||"")} · آخر تعديل ${p.updated?new Date(p.updated).toLocaleString("ar-EG"):""}</span></div>
+  <button class="btn sm" data-open="${p.id}">فتح</button>
+  <button class="btn ghost sm" data-dup="${p.id}">تكرار</button>
+  <button class="btn red sm" data-delp="${p.id}">حذف</button></div>`).join("")
+  :`<div class="card"><h3>لسه مفيش مشاريع محفوظة</h3><p>اصنع موقعك واضغط «حفظ المشروع» وهيظهر هنا.</p></div>`;
+ $$("[data-open]").forEach(el=>el.onclick=()=>{
+  const p=loadProjects().find(x=>x.id===el.dataset.open);if(!p)return;
+  P=Object.assign(defaultProject(),JSON.parse(JSON.stringify(p)));
+  step=0;renderStep();refreshPreview();
+  document.querySelector("#builder").scrollIntoView({behavior:"smooth"});
+  toast("اتفتح مشروع "+siteName());
+ });
+ $$("[data-dup]").forEach(el=>el.onclick=()=>{
+  const a=loadProjects(),p=a.find(x=>x.id===el.dataset.dup);if(!p)return;
+  const c=JSON.parse(JSON.stringify(p));c.id="p"+Date.now();c.name=(c.name||"مشروع")+" — نسخة";c.updated=Date.now();
+  a.unshift(c);storeProjects(a);renderProjects();toast("اتكرر المشروع");
+ });
+ $$("[data-delp]").forEach(el=>el.onclick=()=>{
+  if(!confirm("حذف المشروع ده نهائيًا؟"))return;
+  storeProjects(loadProjects().filter(x=>x.id!==el.dataset.delp));renderProjects();toast("اتحذف المشروع");
+ });
+}
+$("#saveBtn").onclick=()=>{
+ if(!P.name.trim()&&!P.idea.trim()){toast("اكتب اسم المشروع أو فكرتك الأول");step=0;renderStep();return}
+ const a=loadProjects();
+ P.updated=Date.now();
+ if(!P.id)P.id="p"+Date.now();
+ const i=a.findIndex(x=>x.id===P.id);
+ const copy=JSON.parse(JSON.stringify(P));
+ if(i>=0)a[i]=copy;else a.unshift(copy);
+ storeProjects(a);renderProjects();toast("اتحفظ مشروع "+siteName()+" ✓");
+};
+$("#newBtn").onclick=()=>{P=defaultProject();step=0;renderStep();refreshPreview();toast("مشروع جديد — اكتب فكرتك")};
+$("#exportBtn").onclick=()=>{
+ const blob=new Blob([generateSite()],{type:"text/html;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download=(siteName().replace(/\s+/g,"-")||"mysite")+".html";
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ toast("اتنزّل موقعك جاهز للنشر ✓");
+};
+$("#copyBtn").onclick=async()=>{
+ try{await navigator.clipboard.writeText(generateSite());toast("اتنسخ كود الموقع ✓")}
+ catch(e){toast("المتصفح منع النسخ — نزّل الملف بدلًا منه")}
+};
+$$(".orderBtn").forEach(b=>b.onclick=()=>{
+ const plan=b.dataset.plan;
+ const msg=encodeURIComponent("أهلًا، عايز أطلب "+plan+" من بنيان لمشروعي: "+siteName());
+ toast("اخترت "+plan+" — اطلبها من المطور محمد شعبان محارب");
+ window.open("https://wa.me/?text="+msg,"_blank");
+});
+$("#themeBtn").onclick=()=>{
+ document.body.classList.toggle("light");
+ $("#themeBtn").textContent=document.body.classList.contains("light")?"☀️ فاتح":"🌙 ليلي";
+};
+renderStep();refreshPreview();renderTemplates();renderProjects();
+</script>
+</body>
+</html>
